@@ -4,7 +4,7 @@
 
 **Personality:** whimsical, not girly. Playful, not childish. Organized, not corporate. Cheerful, approachable and gender-neutral.
 
-## Colours
+## Colors
 | Name | Hex | Use |
 |---|---|---|
 | Signature Aqua | #00CFEA | brand accents |

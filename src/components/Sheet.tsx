@@ -1,6 +1,6 @@
 import { useEffect, useRef, type FormEvent, type ReactNode } from "react";
 
-/** A pop-up panel: slides up from the bottom on phones, centred on bigger screens. */
+/** A pop-up panel: slides up from the bottom on phones, centered on bigger screens. */
 export function Sheet({ title, children, onClose, onSave, onDelete, saveLabel = "Save", cancelLabel }: {
   title: ReactNode;
   children: ReactNode;
