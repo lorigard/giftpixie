@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `npm run dev:worker`. Local only; .dev.vars is git-ignored.
+ENVIRONMENT=development
+BETTER_AUTH_URL=http://127.0.0.1:8787
+BETTER_AUTH_SECRET=replace-with-any-long-random-string-for-local-use
+# Leave RESEND_API_KEY unset locally: sign-in codes are printed in the terminal instead of emailed.

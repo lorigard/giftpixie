@@ -1,0 +1,50 @@
+// Cloudflare deployment for GiftPixie (see docs/HOSTING_PLAN.md and LAUNCH.md).
+// The Worker (worker/index.ts) answers /api/*; every other path is the static app in ./dist.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "giftplanner",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // API requests go to the Worker; pages and files are served straight from ./dist.
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "giftplanner",
+      // Created 2026-12-09 with the owner's approval (region WNAM).
+      "database_id": "dd19387e-8d8b-4ad9-8fc7-c2694496b9cb",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "vars": {
+    "BETTER_AUTH_URL": "https://giftplanner.helloloucreative.com",
+    "EMAIL_FROM": "GiftPixie <hello@giftplanner.helloloucreative.com>"
+  },
+  // Secrets (never in this file): BETTER_AUTH_SECRET, RESEND_API_KEY. Set with `wrangler secret put`.
+  // Local development reads them from .dev.vars (git-ignored; see .dev.vars.example).
+  "observability": { "enabled": true },
+  // Permanent app address (owner approved connecting it on 2026-12-05).
+  "routes": [{ "pattern": "giftplanner.helloloucreative.com", "custom_domain": true }],
+  // Keep the workers.dev address for previews.
+  "workers_dev": true,
+  "env": {
+    // Local development and automated tests only: `wrangler dev --env local`. Never deployed.
+    "local": {
+      "routes": [],
+      "workers_dev": false,
+      "vars": {
+        "ENVIRONMENT": "development",
+        "BETTER_AUTH_URL": "http://127.0.0.1:8787",
+        "EMAIL_FROM": "GiftPixie <hello@giftplanner.helloloucreative.com>"
+      },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "giftplanner-local", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "worker/migrations" }
+      ]
+    }
+  }
+}

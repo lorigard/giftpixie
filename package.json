@@ -1,0 +1,38 @@
+{
+  "name": "@income-lab/gift-pixie",
+  "version": "1.0.0",
+  "description": "Gift budget tracker",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p . && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p e2e && tsc --noEmit -p worker",
+    "test:e2e": "playwright test",
+    "test:e2e:live": "node e2e/live.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "better-auth": "1.7.30",
+    "hono": "4.13.24",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "wrangler": "4.172.1"
+  }
+}
