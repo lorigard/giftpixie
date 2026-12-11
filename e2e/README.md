@@ -21,7 +21,7 @@ Recommended routine: run the local tests before every deploy, then run the live 
 ## Ground rules
 
 - **Made-up data only.** Every test starts with a fresh, empty browser and adds its own made-up people and gifts. Local runs use the real server code on a fresh local database (`scripts/local-server.js`), and sign-in uses made-up `@example.com` addresses whose codes the local server hands to the test instead of emailing them. Live runs use the no-account demo only, so they never create accounts or touch anyone's lists.
-- **Fixed date.** Tests run as if today were 7 December 2026, so date rules (such as "Valentine's Day has passed, start 2027") give the same result every day.
+- **Fixed date.** Tests run as if today were December 7, 2026, so date rules (such as "Valentine's Day has passed, start 2027") give the same result every day.
 - **Three screens.** Most tests use the no-account demo, which works the same way. Every test runs on desktop Chrome, iPhone 15 (Safari's engine, WebKit) and Pixel 7 (Android Chrome).
 - **No errors allowed.** A test fails if the app logs any error in the browser console.
 - Tests find things the way a person does, by visible text and labels, so they keep working when the styling changes.

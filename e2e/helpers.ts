@@ -1,7 +1,7 @@
 import { expect, test as base, type Locator, type Page } from "@playwright/test";
 
 /**
- * Every test runs on a fixed date (Monday 7 December 2026, 10am) so that
+ * Every test runs on a fixed date (Monday, December 7, 2026, 10 a.m.) so that
  * "which year does a new list start on" is the same whenever the tests run.
  */
 export const TODAY = new Date(2026, 11, 7, 10, 0, 0);
